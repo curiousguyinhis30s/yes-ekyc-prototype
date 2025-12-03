@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
+/* Yes.my Design System */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --yes-pink: #FF0084;
+  --yes-pink-hover: #D00072;
+  --yes-navy: #1A1E47;
+  --yes-blue: #2F3BF5;
+  --yes-light-gray: #F8F9FA;
+  --yes-dark-gray: #6B7280;
+  --yes-white: #FFFFFF;
+
+  /* Semantic Colors */
+  --background: var(--yes-white);
+  --foreground: var(--yes-navy);
+  --primary: var(--yes-pink);
+  --primary-hover: var(--yes-pink-hover);
+  --secondary: var(--yes-navy);
+  --accent: var(--yes-blue);
+  --muted: var(--yes-light-gray);
+  --muted-foreground: var(--yes-dark-gray);
+
+  /* Success/Error */
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
 }
 
 @theme inline {
+  --color-yes-pink: var(--yes-pink);
+  --color-yes-pink-hover: var(--yes-pink-hover);
+  --color-yes-navy: var(--yes-navy);
+  --color-yes-blue: var(--yes-blue);
+  --color-yes-light-gray: var(--yes-light-gray);
+  --color-yes-dark-gray: var(--yes-dark-gray);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --font-sans: 'Montserrat', 'Open Sans', system-ui, sans-serif;
+  --font-heading: 'Montserrat', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base Styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--yes-navy);
+}
+
+/* Yes.my Button Styles */
+.btn-primary {
+  background: var(--yes-pink);
+  color: white;
+  border-radius: 90px;
+  padding: 12px 32px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--yes-pink-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--yes-pink);
+  border: 2px solid var(--yes-pink);
+  border-radius: 90px;
+  padding: 12px 32px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--yes-pink);
+  color: white;
+}
+
+/* Card Styles */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Credit Tier Colors */
+.tier-flagship {
+  --tier-color: #8B5CF6;
+  --tier-bg: #EDE9FE;
+}
+
+.tier-premium {
+  --tier-color: #3B82F6;
+  --tier-bg: #DBEAFE;
+}
+
+.tier-midrange {
+  --tier-color: #10B981;
+  --tier-bg: #D1FAE5;
+}
+
+.tier-budget {
+  --tier-color: #F59E0B;
+  --tier-bg: #FEF3C7;
+}
+
+/* Animation Keyframes */
+@keyframes pulse-pink {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 132, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(255, 0, 132, 0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-pink {
+  animation: pulse-pink 2s infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
 }
