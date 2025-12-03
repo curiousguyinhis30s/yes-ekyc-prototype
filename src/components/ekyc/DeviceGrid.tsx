@@ -71,7 +71,7 @@ export default function DeviceGrid({ devices, userTier, onDeviceSelect }: Device
             </div>
 
             {/* Device Cards - Yes.my Style */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {categoryDevices.map((device) => (
                 <div
                   key={device.id}

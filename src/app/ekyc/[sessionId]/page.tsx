@@ -82,7 +82,7 @@ export default function EKYCPage({ params }: PageProps) {
       <Header showBackButton title="eKYC Verification" />
 
       <main className="flex-1 pt-20 pb-8 px-4">
-        <div className="max-w-md mx-auto space-y-6">
+        <div className="max-w-xl mx-auto space-y-6">
           {/* Progress */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
