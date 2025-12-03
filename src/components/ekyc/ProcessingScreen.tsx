@@ -48,13 +48,17 @@ export default function ProcessingScreen({ onComplete }: ProcessingScreenProps) 
   }, [onComplete]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 bg-gradient-to-b from-white to-gray-50">
-      {/* Animated Logo */}
-      <div className="mb-12 relative">
-        <div className="w-24 h-24 rounded-full bg-[#FF0084]/10 flex items-center justify-center animate-pulse-pink">
-          <div className="w-16 h-16 rounded-full bg-[#FF0084]/20 flex items-center justify-center">
+    <div className="min-h-screen flex flex-col items-center justify-center px-6 bg-gradient-to-br from-[#1A1E47] via-[#2F3BF5] to-[#1A1E47]">
+      {/* Animated Logo Circle */}
+      <div className="mb-10 relative">
+        {/* Outer pulsing ring */}
+        <div className="absolute inset-0 w-32 h-32 rounded-full bg-[#FF0084]/20 animate-ping" style={{ animationDuration: '2s' }} />
+
+        {/* Main circle */}
+        <div className="relative w-32 h-32 rounded-full bg-white/10 backdrop-blur flex items-center justify-center border-4 border-[#FF0084]/50">
+          <div className="text-center">
             <svg
-              className="w-8 h-8 text-[#FF0084] animate-spin"
+              className="w-12 h-12 text-[#FF0084] animate-spin mx-auto"
               fill="none"
               viewBox="0 0 24 24"
             >
@@ -76,8 +80,12 @@ export default function ProcessingScreen({ onComplete }: ProcessingScreenProps) 
         </div>
       </div>
 
+      {/* Title */}
+      <h2 className="text-xl font-bold text-white mb-2 uppercase tracking-wide">Verifying</h2>
+      <p className="text-white/60 text-sm mb-8">Please wait while we process your verification</p>
+
       {/* Progress Steps */}
-      <div className="w-full max-w-xs space-y-4">
+      <div className="w-full max-w-xs space-y-4 bg-white/10 backdrop-blur rounded-2xl p-5">
         {steps.map((step, index) => (
           <div
             key={step.id}
@@ -86,16 +94,16 @@ export default function ProcessingScreen({ onComplete }: ProcessingScreenProps) 
                 ? 'opacity-100'
                 : index === currentStep
                 ? 'opacity-100'
-                : 'opacity-30'
+                : 'opacity-40'
             }`}
           >
             <div
-              className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
                 index < currentStep
                   ? 'bg-green-500'
                   : index === currentStep
                   ? 'bg-[#FF0084]'
-                  : 'bg-gray-200'
+                  : 'bg-white/20'
               }`}
             >
               {index < currentStep ? (
@@ -107,14 +115,14 @@ export default function ProcessingScreen({ onComplete }: ProcessingScreenProps) 
                   />
                 </svg>
               ) : index === currentStep ? (
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                <div className="w-2.5 h-2.5 bg-white rounded-full animate-pulse" />
               ) : (
-                <div className="w-2 h-2 bg-gray-400 rounded-full" />
+                <div className="w-2 h-2 bg-white/50 rounded-full" />
               )}
             </div>
             <span
-              className={`text-sm font-medium ${
-                index <= currentStep ? 'text-[#1A1E47]' : 'text-gray-400'
+              className={`text-sm font-semibold uppercase tracking-wide ${
+                index <= currentStep ? 'text-white' : 'text-white/50'
               }`}
             >
               {step.text}
@@ -124,20 +132,20 @@ export default function ProcessingScreen({ onComplete }: ProcessingScreenProps) 
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full max-w-xs mt-8">
-        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+      <div className="w-full max-w-xs mt-6">
+        <div className="h-3 bg-white/20 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#FF0084] rounded-full transition-all duration-100"
+            className="h-full bg-gradient-to-r from-[#FF0084] to-[#FF6B6B] rounded-full transition-all duration-100"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="text-center text-sm text-gray-500 mt-2">
+        <p className="text-center text-sm text-white/80 mt-3 font-semibold">
           {Math.round(progress)}% complete
         </p>
       </div>
 
       {/* Security Note */}
-      <div className="mt-12 flex items-center gap-2 text-gray-400 text-xs">
+      <div className="mt-10 flex items-center gap-2 text-white/50 text-xs uppercase tracking-wide">
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
