@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface HeaderProps {
   showBackButton?: boolean;
@@ -31,11 +32,15 @@ export default function Header({ showBackButton = false, title }: HeaderProps) {
         {title ? (
           <h1 className="text-lg font-semibold text-[#1A1E47]">{title}</h1>
         ) : (
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex items-center">
-              <span className="text-2xl font-bold text-[#FF0084]">Yes</span>
-              <span className="text-2xl font-bold text-[#1A1E47]">.my</span>
-            </div>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/yes-logo.png"
+              alt="Yes.my"
+              width={80}
+              height={32}
+              className="h-8 w-auto"
+              priority
+            />
           </Link>
         )}
 

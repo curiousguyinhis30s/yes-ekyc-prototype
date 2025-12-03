@@ -1,22 +1,53 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 
+// Fixed demo session ID for consistent testing
+const DEMO_SESSION_ID = 'demo-ekyc-2024';
+
 export default function HomePage() {
+  const router = useRouter();
   const [dealerName, setDealerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [generatedLink, setGeneratedLink] = useState('');
+  const [sessionId, setSessionId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Create demo session on mount
+  useEffect(() => {
+    createDemoSession();
+  }, []);
+
+  const createDemoSession = async () => {
+    try {
+      await fetch('/api/ekyc/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          dealerId: 'demo-dealer',
+          dealerName: 'Demo Dealer',
+          sessionId: DEMO_SESSION_ID,
+        }),
+      });
+    } catch (error) {
+      console.error('Error creating demo session:', error);
+    }
+  };
+
   const handleGenerateLink = async () => {
     setIsLoading(true);
+
+    // Simulate API call delay
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    // Create the session via API
     try {
       const response = await fetch('/api/ekyc/create', {
         method: 'POST',
@@ -30,11 +61,14 @@ export default function HomePage() {
 
       const result = await response.json();
       if (result.success) {
-        setGeneratedLink(result.data.link);
+        setSessionId(result.data.session.id);
+        // Show fake production URL for demo
+        setGeneratedLink(`https://ekyc.yes.my/verify/${result.data.session.id}`);
       }
     } catch (error) {
       console.error('Error generating link:', error);
     }
+
     setIsLoading(false);
   };
 
@@ -42,6 +76,11 @@ export default function HomePage() {
     await navigator.clipboard.writeText(generatedLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const openEKYCFlow = () => {
+    // Navigate to actual eKYC page
+    router.push(`/ekyc/${sessionId}`);
   };
 
   return (
@@ -113,7 +152,7 @@ export default function HomePage() {
                 <span className="font-semibold text-[#1A1E47]">Link Generated!</span>
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-3 break-all text-sm text-gray-600">
+              <div className="bg-gray-50 rounded-lg p-3 break-all text-sm text-gray-600 font-mono">
                 {generatedLink}
               </div>
 
@@ -125,11 +164,9 @@ export default function HomePage() {
                 >
                   {copied ? 'Copied!' : 'Copy Link'}
                 </Button>
-                <Link href={generatedLink.replace(typeof window !== 'undefined' ? window.location.origin : '', '')} className="flex-1">
-                  <Button variant="secondary" fullWidth>
-                    Open Link
-                  </Button>
-                </Link>
+                <Button onClick={openEKYCFlow} variant="secondary" fullWidth>
+                  Open Link
+                </Button>
               </div>
 
               <p className="text-xs text-gray-400 text-center">
@@ -162,13 +199,14 @@ export default function HomePage() {
           </Card>
 
           {/* Demo Mode Link */}
-          <div className="text-center">
-            <Link
-              href="/dealer"
-              className="text-sm text-[#FF0084] hover:underline"
+          <div className="text-center space-y-2">
+            <Button
+              onClick={() => router.push('/dealer')}
+              variant="ghost"
+              size="sm"
             >
               Go to Dealer Dashboard →
-            </Link>
+            </Button>
           </div>
         </div>
       </main>

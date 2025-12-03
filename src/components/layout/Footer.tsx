@@ -1,12 +1,19 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function Footer() {
   return (
     <footer className="bg-[#1A1E47] text-white py-6 mt-auto">
       <div className="max-w-md mx-auto px-4 text-center">
-        <div className="flex items-center justify-center gap-1 mb-2">
-          <span className="text-lg font-bold text-[#FF0084]">Yes</span>
-          <span className="text-lg font-bold text-white">.my</span>
+        <div className="flex items-center justify-center mb-2">
+          <Image
+            src="/yes-logo.png"
+            alt="Yes.my"
+            width={60}
+            height={24}
+            className="h-6 w-auto brightness-0 invert"
+          />
         </div>
         <p className="text-sm text-gray-400">
           Malaysia&apos;s fastest growing digital telco
